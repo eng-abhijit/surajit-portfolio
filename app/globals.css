@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 6 9 15;
+  --surface: 13 19 32;
+  --card: 18 26 42;
+  --card-border: 35 48 74;
+  --line: 145 163 198;
+  --accent: 102 227 255;
+  --accent-2: 141 247 178;
+  --text: 230 237 248;
+  --muted: 142 164 199;
+  --shadow-glow: 7 14 30;
+  --glass-bg: 255 255 255;
+  --glass-bg-alpha: 0.05;
+  --glass-border: 255 255 255;
+  --glass-border-alpha: 0.14;
+  --hero-photo-ring: 102 227 255;
+  --bg-glow-a: 102 227 255;
+  --bg-glow-b: 141 247 178;
+  --bg-start: 6 9 15;
+  --bg-end: 8 17 31;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --background: 244 248 255;
+  --surface: 255 255 255;
+  --card: 250 252 255;
+  --card-border: 172 191 225;
+  --line: 113 133 168;
+  --accent: 19 124 205;
+  --accent-2: 15 162 131;
+  --text: 22 35 58;
+  --muted: 94 112 143;
+  --shadow-glow: 95 126 179;
+  --glass-bg: 255 255 255;
+  --glass-bg-alpha: 0.72;
+  --glass-border: 132 156 196;
+  --glass-border-alpha: 0.36;
+  --hero-photo-ring: 19 124 205;
+  --bg-glow-a: 77 150 220;
+  --bg-glow-b: 101 192 171;
+  --bg-start: 244 248 255;
+  --bg-end: 232 240 255;
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  @apply bg-background text-text antialiased;
+  background-image: radial-gradient(
+      circle at 15% 0%,
+      rgb(var(--bg-glow-a) / 0.16),
+      transparent 32%
+    ),
+    radial-gradient(circle at 80% 10%, rgb(var(--bg-glow-b) / 0.12), transparent 30%),
+    linear-gradient(180deg, rgb(var(--bg-start)) 0%, rgb(var(--bg-end)) 100%);
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+.glass {
+  border: 1px solid rgb(var(--glass-border) / var(--glass-border-alpha));
+  background-color: rgb(var(--glass-bg) / var(--glass-bg-alpha));
+  backdrop-filter: blur(16px);
+}
+
+.section-shell {
+  @apply rounded-2xl p-6 shadow-glow sm:p-8;
+  border: 1px solid rgb(var(--card-border) / 0.46);
+  background-color: rgb(var(--surface) / 0.56);
+  backdrop-filter: blur(4px);
+}
+
+.focus-ring {
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+}
+
+.theme-outline {
+  border-color: rgb(var(--line) / 0.34);
+  background-color: rgb(var(--surface) / 0.52);
+}
+
+.hero-photo-frame {
+  box-shadow: 0 0 0 2px rgb(var(--hero-photo-ring) / 0.3),
+    0 14px 48px rgb(var(--shadow-glow) / 0.24);
+}
+
+@keyframes scroll-tag {
+  from {
+    transform: translateX(0%);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-scroll-tag {
+  animation: scroll-tag 24s linear infinite;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
